@@ -103,6 +103,11 @@ export const router = createBrowserRouter(
                         />
                     ),
                 },
+            ],
+        },
+        {
+            path: '/',
+            children: [
                 {
                     path: '*',
                     element: <NotFoundPage />,
@@ -113,4 +118,5 @@ export const router = createBrowserRouter(
     {
         basename: routerBaseName,
     },
+
 );
