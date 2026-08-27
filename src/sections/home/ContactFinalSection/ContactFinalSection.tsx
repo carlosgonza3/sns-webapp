@@ -53,7 +53,7 @@ export function ContactFinalSection() {
                     <address className={styles.contactDetails} data-snap-reveal>
                         <div className={styles.detailItem}>
                             <h3><MapPin aria-hidden="true" /> Office address:</h3>
-                            <a href="https://maps.google.com/?q=Coral%20Gables%2C%20Miami%2C%20FL%2060611" target={'_blank'}>
+                            <a href="https://maps.google.com/?q=Coral%20Gables%2C%20Miami%2C%20FL%2060611" target='_blank' rel="noopener noreferrer">
                                 Coral Gables, example address, Miami, FL. 60611
                             </a>
                         </div>
