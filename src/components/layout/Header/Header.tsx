@@ -9,27 +9,28 @@ import {
 
 import logo from '@/assets/images/logo.png';
 import { Container } from '@/components/layout/Container/Container';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 import styles from './Header.module.scss';
 
 const navigationItems = [
     {
-        label: 'Home',
+        label: { en: 'Home', es: 'Inicio' },
         to: '/',
         end: true,
     },
     {
-        label: 'About Us',
+        label: { en: 'About Us', es: 'Nosotros' },
         to: '/about',
         end: false,
     },
     {
-        label: 'Services',
+        label: { en: 'Services', es: 'Servicios' },
         to: '/services',
         end: false,
     },
     {
-        label: 'Packages',
+        label: { en: 'Packages', es: 'Paquetes' },
         to: '/packages',
         end: false,
     },
@@ -39,6 +40,7 @@ const MOBILE_NAVIGATION_QUERY = '(max-width: 56rem)';
 const SCROLLED_HEADER_THRESHOLD = 12;
 
 export function Header() {
+    const { language } = useLanguage();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(() =>
         window.scrollY > SCROLLED_HEADER_THRESHOLD,
@@ -206,7 +208,11 @@ export function Header() {
                             ? styles.navigationOpen
                             : ''
                     }`}
-                    aria-label="Primary navigation"
+                    aria-label={
+                        language === 'es'
+                            ? 'Navegación principal'
+                            : 'Primary navigation'
+                    }
                     aria-hidden={isMobileNavigation && !isMenuOpen}
                     inert={isMobileNavigation && !isMenuOpen}
                 >
@@ -237,7 +243,7 @@ export function Header() {
                                 to={to}
                                 onClick={closeMenu}
                             >
-                                {label}
+                                {label[language]}
                             </NavLink>
                         ),
                     )}
@@ -247,7 +253,7 @@ export function Header() {
                         to="/#contact"
                         onClick={closeMenu}
                     >
-                        Contacts
+                        {language === 'es' ? 'Contacto' : 'Contacts'}
                     </Link>
 
                     <Link
@@ -255,7 +261,11 @@ export function Header() {
                         to="/#contact"
                         onClick={closeMenu}
                     >
-                        <span>Book a Consultation</span>
+                        <span>
+                            {language === 'es'
+                                ? 'Agenda una consulta'
+                                : 'Book a Consultation'}
+                        </span>
                         <ArrowRight aria-hidden="true" />
                     </Link>
                 </nav>
@@ -265,7 +275,11 @@ export function Header() {
                     to="/#contact"
                     onClick={closeMenu}
                 >
-                    <span>Book a Consultation</span>
+                    <span>
+                        {language === 'es'
+                            ? 'Agenda una consulta'
+                            : 'Book a Consultation'}
+                    </span>
                     <ArrowRight aria-hidden="true" />
                 </Link>
 
@@ -275,8 +289,12 @@ export function Header() {
                     type="button"
                     aria-label={
                         isMenuOpen
-                            ? 'Close navigation menu'
-                            : 'Open navigation menu'
+                            ? language === 'es'
+                                ? 'Cerrar menú de navegación'
+                                : 'Close navigation menu'
+                            : language === 'es'
+                                ? 'Abrir menú de navegación'
+                                : 'Open navigation menu'
                     }
                     aria-controls="primary-navigation"
                     aria-expanded={isMenuOpen}

@@ -30,6 +30,30 @@
   }
 }
 
+.languageToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: rgb(255 255 255 / 48%);
+  font-family: var(--font-gabarito);
+
+  button {
+    padding: 0.25rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  button[data-active='true'],
+  button:hover,
+  button:focus-visible {
+    color: var(--color-neutral-0);
+  }
+}
+
 @media (width <= 42rem) {
   .container {
     align-items: flex-start;

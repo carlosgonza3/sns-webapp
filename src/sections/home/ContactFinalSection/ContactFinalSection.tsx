@@ -4,10 +4,12 @@ import contactGradientDark from '@/assets/images/contact-gradient-dark.png';
 import contactGradientLight from '@/assets/images/contact-gradient-light.png';
 import snsPurpleLogo from '@/assets/images/sns-purple.png';
 import { Section } from '@/components/layout/Section/Section';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 import styles from './ContactFinalSection.module.scss';
 
 export function ContactFinalSection() {
+    const { language } = useLanguage();
     return (
         <Section
             id="contact"
@@ -33,12 +35,18 @@ export function ContactFinalSection() {
                     <div className={styles.visualContent}>
                         <div className={styles.eyebrowGroup} data-snap-reveal>
                             <span />
-                            <p>Financial clarity, strategic growth.</p>
+                            <p>
+                                {language === 'es'
+                                    ? 'Claridad Financiera'
+                                    : 'Financial clarity, strategic growth.'}
+                            </p>
                         </div>
                         <h2 className={styles.heading} data-snap-reveal>
-                            Le's build a<br />
-                            financial future<br />
-                            together
+                            {language === 'es' ? (
+                                <>Construyamos juntos un futuro<br />financiero más sólido.</>
+                            ) : (
+                                <>Le's build a<br />financial future<br />together</>
+                            )}
                         </h2>
                     </div>
                 </div>
@@ -52,25 +60,41 @@ export function ContactFinalSection() {
                     />
                     <address className={styles.contactDetails} data-snap-reveal>
                         <div className={styles.detailItem}>
-                            <h3><MapPin aria-hidden="true" /> Office address:</h3>
+                            <h3>
+                                <MapPin aria-hidden="true" />{' '}
+                                {language === 'es' ? 'Dirección:' : 'Office address:'}
+                            </h3>
                             <a href="https://maps.google.com/?q=Coral%20Gables%2C%20Miami%2C%20FL%2060611" target='_blank' rel="noopener noreferrer">
                                 Coral Gables, example address, Miami, FL. 60611
                             </a>
                         </div>
                         <div className={styles.detailItem}>
-                            <h3><Clock3 aria-hidden="true" /> Schedule:</h3>
-                            <p>Monday-Friday / 9:00 a.m. - 5:00 p.m.</p>
+                            <h3>
+                                <Clock3 aria-hidden="true" />{' '}
+                                {language === 'es' ? 'Horario:' : 'Schedule:'}
+                            </h3>
+                            <p>
+                                {language === 'es'
+                                    ? 'Lunes-Viernes / 9:00 a.m. - 5:00 p.m.'
+                                    : 'Monday-Friday / 9:00 a.m. - 5:00 p.m.'}
+                            </p>
                         </div>
                         <div className={styles.detailItem}>
                             <h3><Mail aria-hidden="true" /> Email:</h3>
                             <a href="mailto:snsexample@gmail.com">snsexample@gmail.com</a>
                         </div>
                         <div className={styles.detailItem}>
-                            <h3><Phone aria-hidden="true" /> Phone:</h3>
+                            <h3>
+                                <Phone aria-hidden="true" />{' '}
+                                {language === 'es' ? 'Teléfono:' : 'Phone:'}
+                            </h3>
                             <a href="tel:+12222222222">US: +1 (222) 222-2222</a>
                         </div>
                         <div className={styles.detailItem}>
-                            <h3><UserRound aria-hidden="true" /> Socials:</h3>
+                            <h3>
+                                <UserRound aria-hidden="true" />{' '}
+                                {language === 'es' ? 'Redes sociales:' : 'Socials:'}
+                            </h3>
                         </div>
                     </address>
                 </div>

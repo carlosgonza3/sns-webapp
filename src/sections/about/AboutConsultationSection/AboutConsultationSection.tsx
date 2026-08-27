@@ -2,10 +2,12 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import { Section } from '@/components/layout/Section/Section';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 import styles from './AboutConsultationSection.module.scss';
 
 export function AboutConsultationSection() {
+    const { language } = useLanguage();
     return (
         <Section
             id="about-consultation"
@@ -21,25 +23,39 @@ export function AboutConsultationSection() {
                 />
 
                 <h2 className={styles.circleHeading}>
-                    <span>Ready to build a</span>
-                    <span>smarter finance</span>
-                    <span>function?</span>
+                    {language === 'es' ? (
+                        <>
+                            <span>¿LISTO PARA CONSTRUIR UNA</span>
+                            <span>FUNCIÓN FINANCIERA MÁS</span>
+                            <span>INTELIGENTE?</span>
+                        </>
+                    ) : (
+                        <>
+                            <span>Ready to build a</span>
+                            <span>smarter finance</span>
+                            <span>function?</span>
+                        </>
+                    )}
                 </h2>
 
                 <div className={styles.calloutCircle}>
                     <p>
-                        Gain the strategic support your
-                        <br />
-                        business needs to scale with
-                        <br />
-                        confidence.
+                        {language === 'es' ? (
+                            <>Obtén la claridad financiera, la eficiencia operativa y el respaldo que tu empresa necesita para crecer con confianza.</>
+                        ) : (
+                            <>Gain the strategic support your<br />business needs to scale with<br />confidence.</>
+                        )}
                     </p>
 
                     <Link
                         className={styles.consultationButton}
                         to="/#contact"
                     >
-                        <span>Contact Us</span>
+                        <span>
+                            {language === 'es'
+                                ? 'Consultar con un Asesor'
+                                : 'Contact Us'}
+                        </span>
                         <ArrowRight aria-hidden="true" />
                     </Link>
                 </div>

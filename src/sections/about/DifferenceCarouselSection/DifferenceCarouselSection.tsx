@@ -5,6 +5,7 @@ import {
 } from 'react';
 
 import { Section } from '@/components/layout/Section/Section';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 import styles from './DifferenceCarouselSection.module.scss';
 
@@ -36,6 +37,29 @@ const cards = [
     },
 ] as const;
 
+const spanishCards = [
+    {
+        title: 'Talento Nearshore',
+        description: 'Acceda a profesionales financieros con experiencia mediante un modelo de trabajo rentable y escalable.',
+    },
+    {
+        title: 'Asesoría Estratégica',
+        description: 'Más allá de los reportes financieros, ofrecemos análisis y liderazgo para impulsar el crecimiento de su empresa.',
+    },
+    {
+        title: 'Experiencia en Cumplimiento',
+        description: 'Fortalecer la confianza mediante controles sólidos, estándares de reporte y acompañamiento regulatorio.',
+    },
+    {
+        title: 'Automatización Inteligente',
+        description: 'Las herramientas modernas y los flujos de trabajo optimizados para reducir los procesos manuales y mejorar la eficiencia.',
+    },
+    {
+        title: 'Atención Personalizada',
+        description: 'Una alianza cercana y adaptable a los objetivos, desafíos y etapa de crecimiento de tu empresa.',
+    },
+] as const;
+
 const CYCLE_DURATION = 5000;
 
 type CardPosition = 'previous' | 'active' | 'next' | 'hidden';
@@ -63,6 +87,8 @@ function getCardPosition(
 }
 
 export function DifferenceCarouselSection() {
+    const { language } = useLanguage();
+    const localizedCards = language === 'es' ? spanishCards : cards;
     const [activeIndex, setActiveIndex] = useState(0);
     const [isPaused, setIsPaused] = useState(false);
     const remainingTimeRef = useRef(CYCLE_DURATION);
@@ -108,12 +134,17 @@ export function DifferenceCarouselSection() {
                 <div className={styles.intro}>
                     <div className={styles.eyebrow}>
                         <span aria-hidden="true" />
-                        <p>What Makes Us Different</p>
+                        <p>
+                            {language === 'es'
+                                ? 'LO QUE NOS HACE DIFERENTES'
+                                : 'What Makes Us Different'}
+                        </p>
                     </div>
 
                     <h2>
-                        We provide Enterprise-Level Support and personalized
-                        Partnership.
+                        {language === 'es'
+                            ? 'Brindamos soporte de nivel empresarial con una atención personalizada.'
+                            : 'We provide Enterprise-Level Support and personalized Partnership.'}
                     </h2>
                 </div>
 
@@ -123,7 +154,7 @@ export function DifferenceCarouselSection() {
                         aria-live="polite"
                         aria-atomic="true"
                     >
-                        {cards.map((card, index) => {
+                        {localizedCards.map((card, index) => {
                             const position = getCardPosition(
                                 index,
                                 activeIndex,
@@ -148,7 +179,11 @@ export function DifferenceCarouselSection() {
                     <div className={styles.controls}>
                         <div
                             className={styles.progressShell}
-                            aria-label={`Card ${activeIndex + 1} of ${cards.length}`}
+                            aria-label={
+                                language === 'es'
+                                    ? `Tarjeta ${activeIndex + 1} de ${localizedCards.length}`
+                                    : `Card ${activeIndex + 1} of ${cards.length}`
+                            }
                         >
                             <div className={styles.progressTrack}>
                                 <span
@@ -164,8 +199,12 @@ export function DifferenceCarouselSection() {
                             type="button"
                             aria-label={
                                 isPaused
-                                    ? 'Resume card rotation'
-                                    : 'Pause card rotation'
+                                    ? language === 'es'
+                                        ? 'Reanudar rotación de tarjetas'
+                                        : 'Resume card rotation'
+                                    : language === 'es'
+                                        ? 'Pausar rotación de tarjetas'
+                                        : 'Pause card rotation'
                             }
                             aria-pressed={isPaused}
                             onClick={togglePaused}

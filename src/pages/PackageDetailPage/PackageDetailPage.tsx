@@ -3,16 +3,23 @@ import { Link } from 'react-router-dom';
 
 import { Section } from '@/components/layout/Section/Section';
 import type { PackageDetail } from '@/content/packages';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 import styles from './PackageDetailPage.module.scss';
 
 type PackageDetailPageProps = {
     packageDetail: PackageDetail;
+    spanishPackageDetail: PackageDetail;
 };
 
 export default function PackageDetailPage({
     packageDetail,
+    spanishPackageDetail,
 }: PackageDetailPageProps) {
+    const { language } = useLanguage();
+    const localizedPackage = language === 'es'
+        ? spanishPackageDetail
+        : packageDetail;
     return (
         <main id="main-content">
             <Section
@@ -24,22 +31,26 @@ export default function PackageDetailPage({
                 <div className={styles.detailPanel}>
                     <article
                         className={styles.packageCard}
-                        data-palette={packageDetail.palette}
+                        data-palette={localizedPackage.palette}
                     >
                         <header>
-                            <span>{packageDetail.number}</span>
-                            <h1>{packageDetail.title}</h1>
+                            <span>{localizedPackage.number}</span>
+                            <h1>{localizedPackage.title}</h1>
                         </header>
 
                         <div className={styles.packageCopy}>
-                            <p>{packageDetail.tagline}</p>
-                            <p>{packageDetail.description}</p>
+                            <p>{localizedPackage.tagline}</p>
+                            <p>{localizedPackage.description}</p>
                         </div>
 
                         <div className={styles.included}>
-                            <h2>What&apos;s Included:</h2>
+                            <h2>
+                                {language === 'es'
+                                    ? 'Incluye:'
+                                    : <>What&apos;s Included:</>}
+                            </h2>
                             <ul>
-                                {packageDetail.included.map((item) => (
+                                {localizedPackage.included.map((item) => (
                                     <li key={item}>{item}</li>
                                 ))}
                             </ul>
@@ -48,9 +59,9 @@ export default function PackageDetailPage({
 
                     <aside className={styles.idealFor}>
                         <span aria-hidden="true" />
-                        <h2>Ideal for:</h2>
+                        <h2>{language === 'es' ? 'Ideal para:' : 'Ideal for:'}</h2>
                         <ul>
-                            {packageDetail.idealFor.map((item) => (
+                            {localizedPackage.idealFor.map((item) => (
                                 <li key={item}>{item}</li>
                             ))}
                         </ul>
@@ -60,7 +71,11 @@ export default function PackageDetailPage({
                                 className={styles.consultationButton}
                                 to="/#contact"
                             >
-                                <span>Book a consultation</span>
+                                <span>
+                                    {language === 'es'
+                                        ? 'Agenda una consulta'
+                                        : 'Book a consultation'}
+                                </span>
                                 <ArrowRight aria-hidden="true" />
                             </Link>
 
@@ -68,7 +83,7 @@ export default function PackageDetailPage({
                                 className={styles.backButton}
                                 to="/packages"
                             >
-                                Back
+                                {language === 'es' ? 'Volver' : 'Back'}
                             </Link>
                         </div>
                     </aside>

@@ -7,6 +7,7 @@ import {
 import { Link } from 'react-router-dom';
 
 import { Section } from '@/components/layout/Section/Section';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 import styles from './ServicesOverviewSection.module.scss';
 
@@ -43,7 +44,22 @@ const stats = [
     { value: '99%', label: 'Client satisfaction' },
 ] as const;
 
+const spanishServiceTitles = [
+    'OPERACIONES CONTABLES',
+    'SERVICIOS DE CUMPLIMIENTO',
+    'ASESORÍA FINANCIERA',
+    'TECNOLOGÍA Y AUTOMATIZACIÓN',
+] as const;
+
+const spanishStats = [
+    { value: '10+', label: 'Años de experiencia' },
+    { value: '50+', label: 'Empresas respaldadas' },
+    { value: '99%', label: 'Satisfacción del cliente' },
+] as const;
+
 export function ServicesOverviewSection() {
+    const { language } = useLanguage();
+    const localizedStats = language === 'es' ? spanishStats : stats;
     return (
         <Section
             id="services-preview"
@@ -55,20 +71,21 @@ export function ServicesOverviewSection() {
             <div className={styles.servicesPanel}>
                 <div className={styles.intro}>
                     <p className={styles.eyebrow} data-snap-reveal>
-                        Our Services
+                        {language === 'es' ? 'NUESTROS SERVICIOS' : 'Our Services'}
                     </p>
 
                     <h2 className={styles.heading} data-snap-reveal>
-                        Our integrated service model spans every stage of the
-                        finance function, from day-to-day accounting operations
-                        to executive financial strategy. Explore the
-                        capabilities that help businesses operate with greater
-                        clarity, control, and confidence.
+                        {language === 'es'
+                            ? 'Nuestro modelo integral de servicios abarca todas las etapas, desde las operaciones contables del día a día hasta la estrategia financiera ejecutiva. Descubre las capacidades que ayudarán a tu empresa a operar con mayor claridad, control y confianza.'
+                            : 'Our integrated service model spans every stage of the finance function, from day-to-day accounting operations to executive financial strategy. Explore the capabilities that help businesses operate with greater clarity, control, and confidence.'}
                     </h2>
                 </div>
 
-                <div className={styles.cardsGrid} aria-label="Services">
-                    {services.map(({ title, tone, Icon, to }) => (
+                <div
+                    className={styles.cardsGrid}
+                    aria-label={language === 'es' ? 'Servicios' : 'Services'}
+                >
+                    {services.map(({ title, tone, Icon, to }, index) => (
                         <div
                             key={title}
                             className={styles.serviceCardReveal}
@@ -83,7 +100,11 @@ export function ServicesOverviewSection() {
                                 >
                                     <Icon aria-hidden="true" />
                                 </span>
-                                <h3>{title}</h3>
+                                <h3>
+                                    {language === 'es'
+                                        ? spanishServiceTitles[index]
+                                        : title}
+                                </h3>
                                 <span className={styles.cardArrow} aria-hidden="true">
                                     <span />
                                 </span>
@@ -93,7 +114,7 @@ export function ServicesOverviewSection() {
                 </div>
 
                 <div className={styles.statsPanel} data-snap-reveal>
-                    {stats.map(({ value, label }) => (
+                    {localizedStats.map(({ value, label }) => (
                         <article key={value} className={styles.statItem}>
                             <strong>{value}</strong>
                             <span>{label}</span>

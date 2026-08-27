@@ -16,11 +16,13 @@ import { Link } from 'react-router-dom';
 
 import { Section } from '@/components/layout/Section/Section';
 import type { ServiceDetail } from '@/content/services';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 import styles from './ServiceDetailPage.module.scss';
 
 type ServiceDetailPageProps = {
     service: ServiceDetail;
+    spanishService: ServiceDetail;
 };
 
 const MOBILE_CAROUSEL_QUERY = '(max-width: 44rem)';
@@ -28,9 +30,12 @@ const CAROUSEL_AUTOPLAY_DELAY = 4_500;
 
 export default function ServiceDetailPage({
     service,
+    spanishService,
 }: ServiceDetailPageProps) {
+    const { language } = useLanguage();
+    const localizedService = language === 'es' ? spanishService : service;
     const [selectedCard, setSelectedCard] = useState(
-        Math.min(1, service.cards.length - 1),
+        Math.min(1, localizedService.cards.length - 1),
     );
     const [isAutoplayPaused, setIsAutoplayPaused] = useState(false);
     const cardStageRef = useRef<HTMLDivElement>(null);
@@ -89,7 +94,7 @@ export default function ServiceDetailPage({
         return () => {
             window.cancelAnimationFrame(frameId);
         };
-    }, [selectedCard]);
+    }, [language, selectedCard]);
 
     useEffect(() => {
         const prefersReducedMotion = window.matchMedia(
@@ -99,7 +104,7 @@ export default function ServiceDetailPage({
         if (
             isAutoplayPaused ||
             prefersReducedMotion ||
-            service.cards.length < 2
+            localizedService.cards.length < 2
         ) {
             return;
         }
@@ -114,7 +119,7 @@ export default function ServiceDetailPage({
             autoplayTimeout = window.setTimeout(() => {
                 setSelectedCard(
                     (currentCard) =>
-                        (currentCard + 1) % service.cards.length,
+                        (currentCard + 1) % localizedService.cards.length,
                 );
             }, CAROUSEL_AUTOPLAY_DELAY);
         };
@@ -144,7 +149,7 @@ export default function ServiceDetailPage({
     }, [
         isAutoplayPaused,
         selectedCard,
-        service.cards.length,
+        localizedService.cards.length,
     ]);
 
     useEffect(() => {
@@ -190,7 +195,7 @@ export default function ServiceDetailPage({
             const activeCardOffset = rootFontSize * 1.5;
 
             const expandedCardHeights = cardRefs.current
-                .slice(0, service.cards.length)
+                .slice(0, localizedService.cards.length)
                 .map((card) => {
                     if (!card) {
                         return 0;
@@ -231,7 +236,7 @@ export default function ServiceDetailPage({
                 updateCarouselHeight,
             );
         };
-    }, [service.cards.length]);
+    }, [language, localizedService.cards.length]);
 
     const handleCarouselScroll = () => {
         if (
@@ -290,11 +295,11 @@ export default function ServiceDetailPage({
                     <div className={styles.introduction}>
                         <div className={styles.headingBlock}>
                             <span aria-hidden="true" />
-                            <h1>{service.title}</h1>
+                            <h1>{localizedService.title}</h1>
                         </div>
 
                         <div className={styles.copy}>
-                            {service.introduction.map((paragraph) => (
+                            {localizedService.introduction.map((paragraph) => (
                                 <p key={paragraph}>{paragraph}</p>
                             ))}
 
@@ -303,7 +308,7 @@ export default function ServiceDetailPage({
                                 to="/services"
                             >
                                 <ArrowLeft aria-hidden="true" />
-                                <span>Back</span>
+                                <span>{language === 'es' ? 'Volver' : 'Back'}</span>
                             </Link>
                         </div>
                     </div>
@@ -311,8 +316,12 @@ export default function ServiceDetailPage({
                     <div
                         ref={cardStageRef}
                         className={styles.cardStage}
-                        aria-label={`${service.title} capabilities`}
-                        aria-roledescription="carousel"
+                        aria-label={
+                            language === 'es'
+                                ? `Capacidades de ${localizedService.title}`
+                                : `${service.title} capabilities`
+                        }
+                        aria-roledescription={language === 'es' ? 'carrusel' : 'carousel'}
                         onPointerDown={() => {
                             isUserCarouselInteractionRef.current = true;
                         }}
@@ -321,7 +330,7 @@ export default function ServiceDetailPage({
                             isUserCarouselInteractionRef.current = true;
                         }}
                     >
-                        {service.cards.map((card, index) => (
+                        {localizedService.cards.map((card, index) => (
                             <button
                                 ref={(element) => {
                                     cardRefs.current[index] = element;
@@ -348,11 +357,15 @@ export default function ServiceDetailPage({
 
                     <div
                         className={styles.carouselControls}
-                        aria-label="Service capability carousel controls"
+                        aria-label={
+                            language === 'es'
+                                ? 'Controles del carrusel de capacidades del servicio'
+                                : 'Service capability carousel controls'
+                        }
                     >
                         <button
                             type="button"
-                            aria-label="Previous capability"
+                            aria-label={language === 'es' ? 'Capacidad anterior' : 'Previous capability'}
                             disabled={selectedCard === 0}
                             onClick={() => {
                                 setSelectedCard((currentCard) =>
@@ -364,17 +377,17 @@ export default function ServiceDetailPage({
                         </button>
 
                         <span aria-live="polite">
-                            {selectedCard + 1} / {service.cards.length}
+                            {selectedCard + 1} / {localizedService.cards.length}
                         </span>
 
                         <button
                             type="button"
-                            aria-label="Next capability"
-                            disabled={selectedCard === service.cards.length - 1}
+                            aria-label={language === 'es' ? 'Siguiente capacidad' : 'Next capability'}
+                            disabled={selectedCard === localizedService.cards.length - 1}
                             onClick={() => {
                                 setSelectedCard((currentCard) =>
                                     Math.min(
-                                        service.cards.length - 1,
+                                        localizedService.cards.length - 1,
                                         currentCard + 1,
                                     ),
                                 );
@@ -387,8 +400,12 @@ export default function ServiceDetailPage({
                             type="button"
                             aria-label={
                                 isAutoplayPaused
-                                    ? 'Play automatic carousel'
-                                    : 'Pause automatic carousel'
+                                    ? language === 'es'
+                                        ? 'Reproducir carrusel automático'
+                                        : 'Play automatic carousel'
+                                    : language === 'es'
+                                        ? 'Pausar carrusel automático'
+                                        : 'Pause automatic carousel'
                             }
                             aria-pressed={isAutoplayPaused}
                             onClick={() => {
@@ -407,7 +424,7 @@ export default function ServiceDetailPage({
                         className={styles.indicators}
                         aria-hidden="true"
                     >
-                        {service.cards.map((card, index) => (
+                        {localizedService.cards.map((card, index) => (
                             <span
                                 key={card.title}
                                 data-active={selectedCard === index}
@@ -420,8 +437,12 @@ export default function ServiceDetailPage({
                         type="button"
                         aria-label={
                             isAutoplayPaused
-                                ? 'Play automatic cards'
-                                : 'Pause automatic cards'
+                                ? language === 'es'
+                                    ? 'Reproducir tarjetas automáticamente'
+                                    : 'Play automatic cards'
+                                : language === 'es'
+                                    ? 'Pausar tarjetas automáticas'
+                                    : 'Pause automatic cards'
                         }
                         aria-pressed={isAutoplayPaused}
                         onClick={() => {
@@ -434,7 +455,9 @@ export default function ServiceDetailPage({
                             <Pause aria-hidden="true" />
                         )}
                         <span>
-                            {isAutoplayPaused ? 'Play' : 'Pause'} cards
+                            {language === 'es'
+                                ? `${isAutoplayPaused ? 'Reproducir' : 'Pausar'} tarjetas`
+                                : `${isAutoplayPaused ? 'Play' : 'Pause'} cards`}
                         </span>
                     </button>
                 </div>

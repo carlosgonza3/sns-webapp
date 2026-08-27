@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { Section } from '@/components/layout/Section/Section';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 import styles from './FinanceExpertiseSection.module.scss';
 
@@ -11,32 +12,39 @@ type ProcessStep = {
     icon: 'assess' | 'implement' | 'scale';
 };
 
-const processSteps: ProcessStep[] = [
-    {
-        number: '01',
-        label: 'Assess',
-        description:
-            'We evaluate your current finance position and operational challenges to identify opportunities for improvement.',
-        icon: 'assess',
+const sectionContent: Record<'en' | 'es', {
+    heading: string;
+    lead: string;
+    statement: string;
+    workflowHeading: string;
+    workflowDescription: string;
+    steps: ProcessStep[];
+}> = {
+    en: {
+        heading: 'Finance Expertise That Drives Better Business Decisions.',
+        lead: 'As operations become more complex, finance becomes more than a back-office function. It becomes the foundation for sustainable growth.',
+        statement: 'Through experienced nearshore professionals and intelligent automation, we help businesses build the financial foundation that provides greater clarity, stronger controls, and strategic insight to grow with confidence.',
+        workflowHeading: 'How we work',
+        workflowDescription: 'We help businesses move beyond transactional accounting and build finance functions that support scalability.',
+        steps: [
+            { number: '01', label: 'Assess', description: 'We evaluate your current finance position and operational challenges to identify opportunities for improvement.', icon: 'assess' },
+            { number: '02', label: 'Implement', description: 'We build the accounting support, compliance processes, and financial systems tailored to your business needs.', icon: 'implement' },
+            { number: '03', label: 'Scale', description: 'We create a finance function with scalable systems designed to support sustainable long-term business growth.', icon: 'scale' },
+        ],
     },
-    {
-        number: '02',
-        label: 'Implement',
-        description:
-            'We build the accounting support, compliance processes, and financial systems tailored to your business needs.',
-        icon: 'implement',
+    es: {
+        heading: 'Experiencia Financiera que Impulsa Mejores Decisiones Empresariales',
+        lead: 'A medida que las operaciones se vuelven más complejas, las finanzas dejan de ser únicamente una función administrativa para convertirse en la base del crecimiento sostenible.',
+        statement: 'A través de nuestros profesionales y automatización inteligente, ayudamos a las empresas a construir una base financiera que brinda mayor claridad, controles más sólidos y una visión estratégica para crecer con confianza.',
+        workflowHeading: 'CÓMO TRABAJAMOS',
+        workflowDescription: 'Ayudamos a las empresas a ir más allá de la contabilidad transaccional y desarrollar funciones preparadas para crecer.',
+        steps: [
+            { number: '01', label: 'EVALUAMOS', description: 'Analizamos la situación financiera actual de su empresa y sus desafíos operativos para identificar oportunidades de mejora.', icon: 'assess' },
+            { number: '02', label: 'IMPLEMENTAMOS', description: 'Desarrollamos el soporte contable, los procesos de cumplimiento y los sistemas financieros adaptados a las necesidades de su negocio.', icon: 'implement' },
+            { number: '03', label: 'ESCALAMOS', description: 'Creamos una función con sistemas escalables diseñados para respaldar un crecimiento empresarial sostenible a largo plazo.', icon: 'scale' },
+        ],
     },
-    {
-        number: '03',
-        label: 'Scale',
-        description:
-            'We create a finance function with scalable systems designed to support sustainable long-term business growth.',
-        icon: 'scale',
-    },
-];
-
-const expertiseStatement =
-    'Through experienced nearshore professionals and intelligent automation, we help businesses build the financial foundation that provides greater clarity, stronger controls, and strategic insight to grow with confidence.';
+};
 
 function StepIcon({ icon }: Pick<ProcessStep, 'icon'>) {
     if (icon === 'assess') {
@@ -66,23 +74,22 @@ function StepIcon({ icon }: Pick<ProcessStep, 'icon'>) {
     );
 }
 
-export function FinanceExpertiseSection() {
+function AnimatedExpertiseStatement({ statement }: { statement: string }) {
     const statementRef = useRef<HTMLParagraphElement>(null);
     const [typedStatement, setTypedStatement] = useState(() =>
         typeof window !== 'undefined' &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches
-            ? expertiseStatement
+            ? statement
             : '',
     );
 
     useEffect(() => {
-        const statement = statementRef.current;
+        const statementElement = statementRef.current;
 
-        if (!statement) {
-            return;
-        }
-
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (
+            !statementElement ||
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
             return;
         }
 
@@ -99,10 +106,10 @@ export function FinanceExpertiseSection() {
                 typingTimer = window.setInterval(() => {
                     characterIndex += 4;
                     setTypedStatement(
-                        expertiseStatement.slice(0, characterIndex),
+                        statement.slice(0, characterIndex),
                     );
 
-                    if (characterIndex >= expertiseStatement.length) {
+                    if (characterIndex >= statement.length) {
                         window.clearInterval(typingTimer);
                     }
                 }, 16);
@@ -110,14 +117,36 @@ export function FinanceExpertiseSection() {
             { threshold: 0.35 },
         );
 
-        observer.observe(statement);
+        observer.observe(statementElement);
 
         return () => {
             observer.disconnect();
             window.clearInterval(typingTimer);
         };
-    }, []);
+    }, [statement]);
 
+    return (
+        <p
+            ref={statementRef}
+            className={styles.introStatement}
+            data-snap-reveal
+            aria-label={statement}
+        >
+            <span aria-hidden="true">{typedStatement}</span>
+            {typedStatement.length < statement.length ? (
+                <span
+                    className={styles.typingCursor}
+                    aria-hidden="true"
+                />
+            ) : null}
+        </p>
+    );
+}
+
+export function FinanceExpertiseSection() {
+    const { language } = useLanguage();
+    const copy = sectionContent[language];
+    const expertiseStatement = copy.statement;
     return (
         <Section
             id="operations"
@@ -132,46 +161,32 @@ export function FinanceExpertiseSection() {
                     <div className={styles.backgroundGlow} aria-hidden="true" />
 
                     <h2 className={styles.introHeading} data-snap-reveal>
-                        Finance Expertise That Drives Better Business Decisions.
+                        {copy.heading}
                     </h2>
 
                     <span className={styles.introLine} aria-hidden="true" />
 
                     <p className={styles.introLead} data-snap-reveal>
-                        As operations become more complex, finance becomes more
-                        than a back-office function. It becomes the foundation
-                        for sustainable growth.
+                        {copy.lead}
                     </p>
 
-                    <p
-                        ref={statementRef}
-                        className={styles.introStatement}
-                        data-snap-reveal
-                        aria-label={expertiseStatement}
-                    >
-                        <span aria-hidden="true">{typedStatement}</span>
-                        {typedStatement.length < expertiseStatement.length ? (
-                            <span
-                                className={styles.typingCursor}
-                                aria-hidden="true"
-                            />
-                        ) : null}
-                    </p>
+                    <AnimatedExpertiseStatement
+                        key={language}
+                        statement={expertiseStatement}
+                    />
                 </div>
 
                 <div className={styles.workflowPanel}>
                     <div className={styles.workflowIntro} data-snap-reveal>
                         <span className={styles.eyebrowLine} aria-hidden="true" />
-                        <h3>How we work</h3>
+                        <h3>{copy.workflowHeading}</h3>
                         <p>
-                            We help businesses move beyond transactional
-                            accounting and build finance functions that support
-                            scalability.
+                            {copy.workflowDescription}
                         </p>
                     </div>
 
                     <div className={styles.processCards}>
-                        {processSteps.map((step) => (
+                        {copy.steps.map((step) => (
                             <div
                                 key={step.number}
                                 className={styles.processCardReveal}

@@ -1,8 +1,8 @@
 import { createBrowserRouter } from 'react-router-dom';
 
 import { RootLayout } from '@/components/layout/RootLayout/RootLayout';
-import { packageDetails } from '@/content/packages';
-import { serviceDetails } from '@/content/services';
+import { packageDetails, spanishPackageDetails } from '@/content/packages';
+import { serviceDetails, spanishServiceDetails } from '@/content/services';
 
 import HomePage from '@/pages/HomePage/HomePage';
 import AboutPage from '@/pages/AboutPage/AboutPage';
@@ -37,6 +37,7 @@ export const router = createBrowserRouter(
                     element: (
                         <ServiceDetailPage
                             service={serviceDetails.accountingOperations}
+                            spanishService={spanishServiceDetails.accountingOperations}
                         />
                     ),
                 },
@@ -45,6 +46,7 @@ export const router = createBrowserRouter(
                     element: (
                         <ServiceDetailPage
                             service={serviceDetails.complianceServices}
+                            spanishService={spanishServiceDetails.complianceServices}
                         />
                     ),
                 },
@@ -53,6 +55,7 @@ export const router = createBrowserRouter(
                     element: (
                         <ServiceDetailPage
                             service={serviceDetails.financialAdvisory}
+                            spanishService={spanishServiceDetails.financialAdvisory}
                         />
                     ),
                 },
@@ -61,6 +64,7 @@ export const router = createBrowserRouter(
                     element: (
                         <ServiceDetailPage
                             service={serviceDetails.technologyAutomation}
+                            spanishService={spanishServiceDetails.technologyAutomation}
                         />
                     ),
                 },
@@ -75,6 +79,9 @@ export const router = createBrowserRouter(
                             packageDetail={
                                 packageDetails.essentialAccounting
                             }
+                            spanishPackageDetail={
+                                spanishPackageDetails.essentialAccounting
+                            }
                         />
                     ),
                 },
@@ -83,6 +90,7 @@ export const router = createBrowserRouter(
                     element: (
                         <PackageDetailPage
                             packageDetail={packageDetails.growthFinance}
+                            spanishPackageDetail={spanishPackageDetails.growthFinance}
                         />
                     ),
                 },
@@ -91,6 +99,7 @@ export const router = createBrowserRouter(
                     element: (
                         <PackageDetailPage
                             packageDetail={packageDetails.strategicCfo}
+                            spanishPackageDetail={spanishPackageDetails.strategicCfo}
                         />
                     ),
                 },

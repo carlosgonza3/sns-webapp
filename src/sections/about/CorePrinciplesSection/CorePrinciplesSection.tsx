@@ -8,16 +8,26 @@ import principleTwo from '@/assets/images/core-principle-2.png';
 import principleThree from '@/assets/images/core-principle-3.png';
 import { Section } from '@/components/layout/Section/Section';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 import styles from './CorePrinciplesSection.module.scss';
 
-const principles = [
-    'Trust',
-    'Compliance',
-    'Financial Intelligence',
-    'Technology',
-    'Operational Excellence',
-] as const;
+const principlesByLanguage = {
+    en: [
+        'Trust',
+        'Compliance',
+        'Financial Intelligence',
+        'Technology',
+        'Operational Excellence',
+    ],
+    es: [
+        'Confianza',
+        'Cumplimiento',
+        'Inteligencia Financiera',
+        'Tecnología',
+        'Excelencia Operativa',
+    ],
+} as const;
 
 const principleImages = [
     {
@@ -43,6 +53,8 @@ const imageSlots = [
 const ROTATION_INTERVAL = 3000;
 
 export function CorePrinciplesSection() {
+    const { language } = useLanguage();
+    const principles = principlesByLanguage[language];
     const [activePrinciple, setActivePrinciple] = useState(2);
     const [imagePhase, setImagePhase] = useState(0);
     const [isPaused, setIsPaused] = useState(false);
@@ -66,7 +78,7 @@ export function CorePrinciplesSection() {
         return () => {
             window.clearInterval(intervalId);
         };
-    }, [isPaused, prefersReducedMotion, rotationCycle]);
+    }, [isPaused, prefersReducedMotion, principles.length, rotationCycle]);
 
     const selectPrinciple = (index: number) => {
         if (index === activePrinciple) {
@@ -94,16 +106,17 @@ export function CorePrinciplesSection() {
                 <div className={styles.copyColumn}>
                     <div className={styles.eyebrow}>
                         <span aria-hidden="true" />
-                        <h2>Our Core Principles</h2>
+                        <h2>
+                            {language === 'es'
+                                ? 'NUESTROS PRINCIPIOS'
+                                : 'Our Core Principles'}
+                        </h2>
                     </div>
 
                     <p>
-                        Our work is guided by principles that shape every
-                        engagement, every recommendation, and every solution
-                        we deliver. By combining financial expertise with
-                        operational excellence and long-term thinking, we help
-                        businesses build finance functions designed for
-                        clarity and sustainable growth.
+                        {language === 'es'
+                            ? 'Nuestro trabajo está guiado por principios que respaldan cada colaboración, cada recomendación y cada solución que ofrecemos. Al combinar experiencia financiera con excelencia operativa y una visión de largo plazo, ayudamos a las empresas a construir funciones financieras diseñadas para brindar claridad y un crecimiento sostenible.'
+                            : 'Our work is guided by principles that shape every engagement, every recommendation, and every solution we deliver. By combining financial expertise with operational excellence and long-term thinking, we help businesses build finance functions designed for clarity and sustainable growth.'}
                     </p>
                 </div>
 
@@ -142,7 +155,11 @@ export function CorePrinciplesSection() {
 
                 <div
                     className={styles.principlesList}
-                    aria-label="Core principles"
+                    aria-label={
+                        language === 'es'
+                            ? 'Principios fundamentales'
+                            : 'Core principles'
+                    }
                     onMouseEnter={() => setIsPaused(true)}
                     onMouseLeave={() => setIsPaused(false)}
                     onFocus={() => setIsPaused(true)}

@@ -80,3 +80,36 @@ export const packageDetails = {
         palette: 3,
     },
 } as const satisfies Record<string, PackageDetail>;
+
+export const spanishPackageDetails = {
+    essentialAccounting: {
+        slug: 'essential-accounting',
+        number: '01',
+        title: 'Contabilidad Esencial',
+        tagline: 'Construya una base financiera sólida',
+        description: 'Diseñado para empresas que buscan un soporte contable confiable, precisión financiera y mayor visibilidad operativa.',
+        included: ['Contabilidad General', 'Conciliaciones Bancarias', 'Cierre Mensual', 'Estados Financieros', 'Reporte Financiero Mensual'],
+        idealFor: ['Pequeñas empresas', 'Empresas en etapa inicial', 'Organizaciones que necesitan una base contable sólida'],
+        palette: 1,
+    },
+    growthFinance: {
+        slug: 'growth-finance',
+        number: '02',
+        title: 'Finanzas para el Crecimiento',
+        tagline: 'Escale con confianza',
+        description: 'Una solución financiera integral diseñada para organizaciones que experimentan crecimiento, mayor complejidad y nuevas necesidades operativas.',
+        included: ['Operaciones Contables Integrales', 'Gestión de Cuentas por Pagar', 'Gestión de Cuentas por Cobrar', 'Supervisión de Nómina', 'Soporte de Cumplimiento', 'Revisión por Controller', 'Paneles de Indicadores (KPI)'],
+        idealFor: ['Empresas en crecimiento', 'Organizaciones en expansión', 'Empresas que requieren mayor visibilidad financiera'],
+        palette: 2,
+    },
+    strategicCfo: {
+        slug: 'strategic-cfo',
+        number: '03',
+        title: 'Paquete Estratégico de CFO',
+        tagline: 'Liderazgo Financiero Ejecutivo',
+        description: 'Diseñado para organizaciones que requieren experiencia financiera a nivel ejecutivo, planificación estratégica y una visión de futuro para respaldar el crecimiento a largo plazo y la toma de decisiones complejas.',
+        included: ['Operaciones Contables Integrales', 'Servicios de CFO Fraccional', 'Presupuestos', 'Proyecciones Financieras', 'Gestión del Flujo de Caja', 'Reportes para Junta Directiva', 'Planeación Estratégica', 'Evaluaciones del Desempeño Financiero', 'Liderazgo Financiero Ejecutivo'],
+        idealFor: ['Empresas medianas', 'Empresas respaldadas por fondos de Private Equity', 'Organizaciones que se preparan para un crecimiento acelerado, procesos de financiamiento o adquisiciones'],
+        palette: 3,
+    },
+} as const satisfies Record<string, PackageDetail>;

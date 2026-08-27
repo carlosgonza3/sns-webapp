@@ -13,6 +13,7 @@ import { Link } from 'react-router-dom';
 import logo from '@/assets/images/logo.png';
 import { Section } from '@/components/layout/Section/Section';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 import styles from './HomeHeroSection.module.scss';
 
@@ -56,6 +57,30 @@ export function HomeHeroSection() {
     const floatingLogoRef = useRef<HTMLImageElement>(null);
 
     const prefersReducedMotion = usePrefersReducedMotion();
+    const { language } = useLanguage();
+    const copy = language === 'es'
+        ? {
+            eyebrow: 'Tu socio estratégico en finanzas',
+            heading: [
+                'Socio Estratégico en',
+                'Operaciones Financieras',
+                'y Asesoría',
+            ],
+            description:
+                'Brindamos la infraestructura financiera, los reportes y la asesoría ejecutiva que las empresas necesitan, sin el costo ni la complejidad de construir un departamento financiero interno.',
+            action: 'Más',
+        }
+        : {
+            eyebrow: 'Your strategic finance partner',
+            heading: [
+                'Technology-Enabled',
+                'Finance Operations',
+                '& Advisory Partner',
+            ],
+            description:
+                'We deliver the financial infrastructure, reporting, and executive-level guidance companies need without the cost and complexity of building an internal finance department.',
+            action: 'Learn more',
+        };
     const [isDesktopHero, setIsDesktopHero] = useState(() =>
         window.matchMedia(DESKTOP_HERO_QUERY).matches,
     );
@@ -565,7 +590,7 @@ export function HomeHeroSection() {
                             />
 
                             <span>
-                                Your strategic finance partner
+                                {copy.eyebrow}
                             </span>
                         </div>
 
@@ -574,11 +599,11 @@ export function HomeHeroSection() {
                             data-snap-reveal
                         >
                             <span>
-                                Technology-Enabled
+                                {copy.heading[0]}
                             </span>
 
                             <span>
-                                Finance Operations
+                                {copy.heading[1]}
                             </span>
 
                             <span
@@ -586,7 +611,7 @@ export function HomeHeroSection() {
                                     styles.headingAccent
                                 }
                             >
-                                &amp; Advisory Partner
+                                {copy.heading[2]}
                             </span>
                         </h1>
 
@@ -594,12 +619,7 @@ export function HomeHeroSection() {
                             className={styles.description}
                             data-snap-reveal
                         >
-                            We deliver the financial
-                            infrastructure, reporting, and
-                            executive-level guidance companies
-                            need without the cost and complexity
-                            of building an internal finance
-                            department.
+                            {copy.description}
                         </p>
 
                         <div
@@ -612,7 +632,7 @@ export function HomeHeroSection() {
                                 }
                                 to="/#operations"
                             >
-                                Learn more
+                                {copy.action}
                             </Link>
                         </div>
                     </div>

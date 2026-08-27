@@ -230,7 +230,7 @@
   }
 }
 
-@media (width <= 64rem) {
+@media (width <= 80rem) {
   .principlesPanel {
     align-items: start;
     padding:
@@ -251,9 +251,13 @@
     }
   }
 
+  .principlesList {
+    margin-top: 10rem;
+  }
+
   .imageStage {
     width: min(100%, 28rem);
-    height: 44rem;
+    height: 40rem;
   }
 }
 
@@ -300,6 +304,7 @@
     grid-row: 2;
     gap: 1.3rem;
     pointer-events: none;
+    margin-top: 0;
   }
 
   .principleButton,
