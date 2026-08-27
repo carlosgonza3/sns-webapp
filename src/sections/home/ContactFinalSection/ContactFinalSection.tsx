@@ -36,7 +36,7 @@ export function ContactFinalSection() {
                             <p>Financial clarity, strategic growth.</p>
                         </div>
                         <h2 className={styles.heading} data-snap-reveal>
-                            Let&apos;s build a<br />
+                            Le's build a<br />
                             financial future<br />
                             together
                         </h2>
@@ -53,7 +53,7 @@ export function ContactFinalSection() {
                     <address className={styles.contactDetails} data-snap-reveal>
                         <div className={styles.detailItem}>
                             <h3><MapPin aria-hidden="true" /> Office address:</h3>
-                            <a href="https://maps.google.com/?q=Coral%20Gables%2C%20Miami%2C%20FL%2060611">
+                            <a href="https://maps.google.com/?q=Coral%20Gables%2C%20Miami%2C%20FL%2060611" target={'_blank'}>
                                 Coral Gables, example address, Miami, FL. 60611
                             </a>
                         </div>

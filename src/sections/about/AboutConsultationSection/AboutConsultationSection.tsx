@@ -39,7 +39,7 @@ export function AboutConsultationSection() {
                         className={styles.consultationButton}
                         to="/#contact"
                     >
-                        <span>Consult an advisor</span>
+                        <span>Contact Us</span>
                         <ArrowRight aria-hidden="true" />
                     </Link>
                 </div>

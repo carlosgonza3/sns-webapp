@@ -14,6 +14,7 @@ export function Footer() {
                     className={styles.navigation}
                     aria-label="Footer navigation"
                 >
+                    <Link to="/">Home</Link>
                     <Link to="/about">About Us</Link>
                     <Link to="/services">Services</Link>
                     <Link to="/packages">Packages</Link>

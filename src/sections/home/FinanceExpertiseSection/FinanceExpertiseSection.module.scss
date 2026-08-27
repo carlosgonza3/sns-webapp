@@ -207,7 +207,7 @@
 }
 
 .card03 {
-  background: #100a5b;
+  background: #060644;
   color: #fff;
 }
 
@@ -227,8 +227,8 @@
 }
 
 .cardHeader svg {
-  width: 2.8rem;
-  height: 2.8rem;
+  width: 3.8rem;
+  height: 3.8rem;
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
@@ -238,7 +238,7 @@
 
 .processCard h4 {
   margin: 0.25rem 0 0.95rem;
-  font-family: var(--font-gabarito);
+  font-family: var(--font-raleway);
   font-size: clamp(1.55rem, 1.8vw, 1.9rem);
   font-weight: 700;
   text-transform: uppercase;
@@ -246,7 +246,7 @@
 
 .processCard p {
   margin: 0;
-  font-family: var(--font-gabarito);
+  font-family: var(--font-raleway);
   font-size: clamp(1rem, 1.05vw, 1.1rem);
   font-weight: 400;
   line-height: 2.05;

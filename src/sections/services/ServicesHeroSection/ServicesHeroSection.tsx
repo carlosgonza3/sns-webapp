@@ -8,25 +8,25 @@ const services = [
     {
         title: 'Accounting Operations',
         description:
-            'Manage the financial foundation of your business through bookkeeping, accounts payable and receivable, payroll administration, and month-end close support.',
+            'Create stronger financial operations that support better decisions and sustainable growth.',
         href: '/services/accounting-operations',
     },
     {
         title: 'Compliance Services',
         description:
-            'Maintain confidence through financial reporting, audit readiness, tax support, internal controls, and risk management.',
+            'Protect your business with proactive compliance and effective risk management.',
         href: '/services/compliance-services',
     },
     {
         title: 'Financial Advisory',
         description:
-            'Gain strategic insights through controller services, FP&A, forecasting, budgeting, KPI development, and fractional CFO leadership.',
+            'Strategic financial guidance for clearer decisions, stronger performance, and long-term growth.',
         href: '/services/financial-advisory',
     },
     {
         title: 'Technology & Automation',
         description:
-            'Modernize finance operations through workflow optimization, ERP support, intelligent automation, and scalable financial systems.',
+            'Intelligent systems and automation that create more efficient finance operations.',
         href: '/services/technology-automation',
     },
 ] as const;
@@ -48,13 +48,10 @@ export function ServicesHeroSection() {
                     </h1>
 
                     <p>
-                        At Sun Nearshore, we build connected financial
-                        ecosystems. By combining accounting operations,
-                        compliance, strategic advisory, and intelligent
-                        automation, we provide integrated finance operations
-                        services designed to help businesses operate
-                        efficiently, gain financial clarity, and scale with
-                        confidence.
+                        At Sun Nearshore, we build connected financial ecosystems. By combining accounting operations,
+                        compliance, strategic advisory, and intelligent automation, we provide integrated finance
+                        operations services designed to help businesses operate efficiently, gain financial clarity,
+                        and scale with confidence.
                     </p>
                 </div>
 

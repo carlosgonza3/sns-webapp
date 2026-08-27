@@ -19,6 +19,8 @@ import styles from './HomeHeroSection.module.scss';
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const DESKTOP_HERO_QUERY = '(min-width: 56.01rem)';
+const HERO_MOVE_THRESHOLD = 0.5;
+const HERO_MOVE_END_THRESHOLD = 0.8;
 
 type ElementBounds = {
     top: number;
@@ -62,9 +64,15 @@ export function HomeHeroSection() {
         const desktopQuery = window.matchMedia(
             DESKTOP_HERO_QUERY,
         );
+        let refreshFrameId = 0;
 
         const handleBreakpointChange = () => {
             setIsDesktopHero(desktopQuery.matches);
+
+            window.cancelAnimationFrame(refreshFrameId);
+            refreshFrameId = window.requestAnimationFrame(() => {
+                ScrollTrigger.refresh();
+            });
         };
 
         desktopQuery.addEventListener(
@@ -73,6 +81,8 @@ export function HomeHeroSection() {
         );
 
         return () => {
+            window.cancelAnimationFrame(refreshFrameId);
+
             desktopQuery.removeEventListener(
                 'change',
                 handleBreakpointChange,
@@ -134,22 +144,27 @@ export function HomeHeroSection() {
 
             if (!isDesktopHero) {
                 gsap.set(sourceLogo, {
-                    autoAlpha: 1,
+                    clearProps: 'opacity,visibility',
                 });
 
                 gsap.set(headerLogo, {
-                    autoAlpha: 1,
+                    clearProps: 'opacity,visibility',
                 });
 
                 gsap.set(floatingLogo, {
-                    autoAlpha: 0,
+                    clearProps:
+                        'top,left,width,height,opacity,visibility,transform',
                 });
+
+                ScrollTrigger.refresh();
 
                 return;
             }
 
             let isDestroyed = false;
             let isInitialized = false;
+            let isFloatingLogoActive = false;
+            let transitionStartBounds: ElementBounds | null = null;
             let firstFrameId = 0;
             let secondFrameId = 0;
 
@@ -177,6 +192,7 @@ export function HomeHeroSection() {
                 progress: number,
             ): boolean => {
                 const sourceBounds =
+                    transitionStartBounds ??
                     getElementBounds(sourceLogo);
 
                 const targetBounds =
@@ -226,6 +242,41 @@ export function HomeHeroSection() {
                 return true;
             };
 
+            const showFlowingLogo = () => {
+                isFloatingLogoActive = false;
+                transitionStartBounds = null;
+
+                gsap.set(sourceLogo, {
+                    autoAlpha: 1,
+                });
+
+                gsap.set(floatingLogo, {
+                    autoAlpha: 0,
+                });
+            };
+
+            const showFloatingLogo = (
+                progress: number,
+            ) => {
+                if (!isFloatingLogoActive) {
+                    transitionStartBounds =
+                        getElementBounds(sourceLogo);
+                }
+
+                const wasPositioned =
+                    renderFloatingLogo(progress);
+
+                if (!wasPositioned) {
+                    return;
+                }
+
+                isFloatingLogoActive = true;
+
+                gsap.set(sourceLogo, {
+                    autoAlpha: 0,
+                });
+            };
+
             const initializeAnimation = () => {
                 if (isDestroyed || isInitialized) {
                     return;
@@ -239,12 +290,13 @@ export function HomeHeroSection() {
                 }
 
                 isInitialized = true;
-
-                gsap.set(sourceLogo, {
-                    autoAlpha: 0,
-                });
+                showFlowingLogo();
 
                 if (prefersReducedMotion) {
+                    gsap.set(headerLogo, {
+                        autoAlpha: 1,
+                    });
+
                     return;
                 }
 
@@ -253,6 +305,10 @@ export function HomeHeroSection() {
                     paused: true,
                     ease: 'none',
                     onUpdate: () => {
+                        if (!isFloatingLogoActive) {
+                            return;
+                        }
+
                         renderFloatingLogo(
                             animationState.progress,
                         );
@@ -261,25 +317,54 @@ export function HomeHeroSection() {
 
                 scrollTrigger = ScrollTrigger.create({
                     trigger: sectionElement,
-                    start: 'top top',
+                    start: () =>
+                        `top+=${
+                            window.innerHeight *
+                            HERO_MOVE_THRESHOLD
+                        } top`,
                     end: () =>
-                        `+=${window.innerHeight * 0.55}`,
+                        `top+=${
+                            window.innerHeight *
+                            HERO_MOVE_END_THRESHOLD
+                        } top`,
                     animation: progressTween,
-                    scrub: 0.65,
+                    scrub: true,
                     invalidateOnRefresh: true,
                     fastScrollEnd: false,
+
+                    onEnter: () => {
+                        showFloatingLogo(
+                            animationState.progress,
+                        );
+                    },
+
+                    onEnterBack: () => {
+                        showFloatingLogo(
+                            animationState.progress,
+                        );
+                    },
+
+                    onLeaveBack: showFlowingLogo,
 
                     onRefresh: (trigger) => {
                         animationState.progress =
                             trigger.progress;
 
-                        renderFloatingLogo(
-                            animationState.progress,
-                        );
+                        if (trigger.progress > 0) {
+                            showFloatingLogo(
+                                animationState.progress,
+                            );
+                        } else {
+                            showFlowingLogo();
+                        }
                     },
                 });
 
                 resizeObserver = new ResizeObserver(() => {
+                    if (!isFloatingLogoActive) {
+                        return;
+                    }
+
                     renderFloatingLogo(
                         animationState.progress,
                     );
@@ -324,9 +409,11 @@ export function HomeHeroSection() {
                     return;
                 }
 
-                renderFloatingLogo(
-                    animationState.progress,
-                );
+                if (isFloatingLogoActive) {
+                    renderFloatingLogo(
+                        animationState.progress,
+                    );
+                }
 
                 ScrollTrigger.refresh();
             };
@@ -351,9 +438,11 @@ export function HomeHeroSection() {
                     return;
                 }
 
-                renderFloatingLogo(
-                    animationState.progress,
-                );
+                if (isFloatingLogoActive) {
+                    renderFloatingLogo(
+                        animationState.progress,
+                    );
+                }
 
                 ScrollTrigger.refresh();
             });
