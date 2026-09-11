@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 
-import { Section } from '@/components/layout/Section/Section';
 import { useLanguage } from '@/i18n/LanguageContext';
 
 import logo from '@/assets/images/logo.png';
@@ -12,19 +11,31 @@ export default function NotFoundPage() {
 
     const { language } = useLanguage();
 
+    const contents = language === 'en'
+        ? {
+            title: "PAGE NOT FOUND",
+            description: "The page you are trying to access doesnt exist, or it is not available at this time.",
+            cta: "BACK TO HOME"
+        } :
+        {
+            title: "PAGINA NO EXISTE",
+            description: "La página a la que intentas acceder no existe, se ha movido o no está disponible temporalmente.",
+            cta: "REGRESAR A INICIO"
+        }
+
     return (
         <main id="main-content">
             <div className="container">
                 <img src={logo} alt="" className={"logo-animation"} />
-                <h1 className="title">PAGE NOT FOUND</h1>
-                <p>The page you are trying to access doesnt exist, or it is not available at this time.</p>
+                <h1 className="title">{contents.title}</h1>
+                <p>{contents.description}</p>
                 <Link
                     className={
                         styles.secondaryAction
                     }
                     to="/"
                 >
-                    {"BACK TO HOME"}
+                    {contents.cta}
                 </Link>
             </div>
         </main>
