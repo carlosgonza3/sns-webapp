@@ -145,6 +145,7 @@
 
 .workflowIntro h3 {
   margin: 0;
+  color: rgba(6, 6, 68, 1);
   font-family: var(--font-gabarito);
   font-size: clamp(1.15rem, 1.3vw, 1.4rem);
   font-weight: 800;
@@ -161,7 +162,7 @@
 
 .processCards {
   display: grid;
-  align-items: stretch;
+  align-items: center;
   grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
   gap: clamp(1.5rem, 2.25vw, 2.5rem);
 }
@@ -177,9 +178,9 @@
   display: flex;
   width: 100%;
   height: auto;
-  min-height: 23.75rem;
-  padding: clamp(2rem, 2.5vw, 2.55rem);
-  border-radius: clamp(2.7rem, 3.6vw, 4rem);
+  min-height: 21rem;
+  padding: clamp(1.75rem, 2.1vw, 2.2rem);
+  border-radius: clamp(2.4rem, 3.2vw, 3.5rem);
   flex-direction: column;
   color: #080808;
   transform: translate3d(0, 0, 0);
@@ -213,7 +214,7 @@
 
 .cardHeader {
   display: flex;
-  min-height: 6.2rem;
+  min-height: 5rem;
   align-items: flex-start;
   flex-direction: column;
   justify-content: flex-start;
@@ -227,8 +228,8 @@
 }
 
 .cardHeader svg {
-  width: 3.8rem;
-  height: 3.8rem;
+  width: 3.25rem;
+  height: 3.25rem;
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
@@ -239,7 +240,7 @@
 .processCard h4 {
   margin: 0.25rem 0 0.95rem;
   font-family: var(--font-gabarito);
-  font-size: clamp(1.55rem, 1.8vw, 1.9rem);
+  font-size: clamp(1.45rem, 1.65vw, 1.7rem);
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -361,19 +362,16 @@
     height: auto;
     width: 75%;
     min-height: 9.7rem;
+    padding: 1.75rem;
     border-radius: 2.7rem;
   }
 
   .cardHeader {
+    position: absolute;
+    top: 1.45rem;
+    right: 1.6rem;
     min-height: 0;
-    align-items: center;
-    flex-direction: row;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
-  .cardHeader span {
-    font-size: 1rem;
+    display: block;
   }
 
   .cardHeader svg {
@@ -382,7 +380,7 @@
   }
 
   .processCard h4 {
-    margin: -1.75rem 0 0.75rem 1.45rem;
+    margin: 0 3rem 0.75rem 0;
     font-size: 1.1rem;
   }
 

@@ -14,25 +14,21 @@ import styles from './ServicesOverviewSection.module.scss';
 const services = [
     {
         title: 'Accounting Operations',
-        tone: 'peach',
         Icon: Calculator,
         to: '/services/accounting-operations',
     },
     {
         title: 'Compliance Services',
-        tone: 'purple',
         Icon: UsersRound,
         to: '/services/compliance-services',
     },
     {
         title: 'Financial Advisory',
-        tone: 'purple',
         Icon: ClipboardList,
         to: '/services/financial-advisory',
     },
     {
         title: 'Technology & Automation',
-        tone: 'peach',
         Icon: ChartNoAxesCombined,
         to: '/services/technology-automation',
     },
@@ -85,7 +81,7 @@ export function ServicesOverviewSection() {
                     className={styles.cardsGrid}
                     aria-label={language === 'es' ? 'Servicios' : 'Services'}
                 >
-                    {services.map(({ title, tone, Icon, to }, index) => (
+                    {services.map(({ title, Icon, to }, index) => (
                         <div
                             key={title}
                             className={styles.serviceCardReveal}
@@ -95,9 +91,7 @@ export function ServicesOverviewSection() {
                                 to={to}
                                 className={styles.serviceCard}
                             >
-                                <span
-                                    className={`${styles.cardIcon} ${styles[tone]}`}
-                                >
+                                <span className={styles.cardIcon}>
                                     <Icon aria-hidden="true" />
                                 </span>
                                 <h3>

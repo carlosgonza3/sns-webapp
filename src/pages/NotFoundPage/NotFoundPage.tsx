@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 
 import { useLanguage } from '@/i18n/LanguageContext';
 
-import logo from '@/assets/images/logo.png';
+import logo from '@/assets/images/logo.svg';
 
 import "./NotFoundPage.scss"
 import styles from "@/sections/home/HomeHeroSection/HomeHeroSection.module.scss";

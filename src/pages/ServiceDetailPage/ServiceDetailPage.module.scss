@@ -44,11 +44,12 @@
 
   h1 {
     margin: 0;
-    color: #151218;
+    color: rgba(6, 6, 68, 1);
     font-family: var(--font-gabarito), Arial, sans-serif;
     font-size: clamp(1rem, 1.4vw, 1.3rem);
     font-weight: 800;
     line-height: 1.2;
+    text-transform: uppercase;
   }
 }
 

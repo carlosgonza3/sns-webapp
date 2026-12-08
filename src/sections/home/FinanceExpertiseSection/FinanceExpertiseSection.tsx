@@ -153,7 +153,6 @@ export function FinanceExpertiseSection() {
             className={styles.section}
             contentClassName={styles.sectionContent}
             contained={false}
-            snap
             fullHeight
         >
             <div className={styles.expertisePanel}>
@@ -196,7 +195,6 @@ export function FinanceExpertiseSection() {
                                     className={`${styles.processCard} ${styles[`card${step.number}`]}`}
                                 >
                                     <div className={styles.cardHeader}>
-                                        <span>{step.number}</span>
                                         <StepIcon icon={step.icon} />
                                     </div>
                                     <h4>{step.label}</h4>

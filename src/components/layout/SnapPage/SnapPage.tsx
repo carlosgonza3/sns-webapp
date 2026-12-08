@@ -66,34 +66,6 @@ export function SnapPage({
             const desktopContext = gsap.matchMedia();
 
             desktopContext.add(DESKTOP_SNAP_QUERY, () => {
-                if (sections.length < 2) {
-                    return;
-                }
-
-                const firstSection = sections[0];
-                const secondSection = sections[1];
-
-                ScrollTrigger.create({
-                    trigger: firstSection,
-                    start: 'top top',
-                    end: () =>
-                        `+=${Math.max(
-                            1,
-                            secondSection.offsetTop -
-                            firstSection.offsetTop,
-                        )}`,
-                    invalidateOnRefresh: true,
-                    snap: {
-                        snapTo: [0, 1],
-                        delay: 0.08,
-                        duration: {
-                            min: 0.25,
-                            max: 0.55,
-                        },
-                        ease: 'power2.inOut',
-                        inertia: false,
-                    },
-                });
                 sections.forEach((section) => {
                     const revealElements = gsap.utils.toArray<HTMLElement>(
                         '[data-snap-reveal]',

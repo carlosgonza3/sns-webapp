@@ -1,8 +1,14 @@
-import { Clock3, Mail, MapPin, Phone, UserRound } from 'lucide-react';
+import {
+    Clock3,
+    Mail,
+    MapPin,
+    Phone,
+    UserRound,
+} from 'lucide-react';
 
 import contactGradientDark from '@/assets/images/contact-gradient-dark.png';
 import contactGradientLight from '@/assets/images/contact-gradient-light.png';
-import snsPurpleLogo from '@/assets/images/sns-purple.png';
+import contactLogo from '@/assets/images/contact-logo.svg';
 import { Section } from '@/components/layout/Section/Section';
 import { useLanguage } from '@/i18n/LanguageContext';
 
@@ -54,7 +60,7 @@ export function ContactFinalSection() {
                 <div className={styles.contentColumn}>
                     <img
                         className={styles.logoMark}
-                        src={snsPurpleLogo}
+                        src={contactLogo}
                         alt="SNS"
                         data-snap-reveal
                     />
@@ -81,20 +87,58 @@ export function ContactFinalSection() {
                         </div>
                         <div className={styles.detailItem}>
                             <h3><Mail aria-hidden="true" /> Email:</h3>
-                            <a href="mailto:snsexample@gmail.com">snsexample@gmail.com</a>
+                            <a href="mailto:correoprueba@gmail.com">correoprueba@gmail.com</a>
                         </div>
                         <div className={styles.detailItem}>
                             <h3>
                                 <Phone aria-hidden="true" />{' '}
                                 {language === 'es' ? 'Teléfono:' : 'Phone:'}
                             </h3>
-                            <a href="tel:+12222222222">US: +1 (222) 222-2222</a>
+                            <a href="tel:+50322642525">2264 2525</a>
                         </div>
                         <div className={styles.detailItem}>
                             <h3>
                                 <UserRound aria-hidden="true" />{' '}
                                 {language === 'es' ? 'Redes sociales:' : 'Socials:'}
                             </h3>
+                            <div
+                                className={styles.socialIcons}
+                                role="group"
+                                aria-label={
+                                    language === 'es'
+                                        ? 'Redes sociales de SNS'
+                                        : 'SNS social media'
+                                }
+                            >
+                                <span role="img" aria-label="Instagram">
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <rect x="3" y="3" width="18" height="18" rx="5" />
+                                        <circle cx="12" cy="12" r="4" />
+                                        <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" stroke="none" />
+                                    </svg>
+                                </span>
+                                <span role="img" aria-label="LinkedIn">
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <rect x="3" y="9" width="4" height="12" />
+                                        <circle cx="5" cy="5" r="2" />
+                                        <path d="M11 21v-7a5 5 0 0 1 10 0v7h-4v-7a1 1 0 0 0-2 0v7Z" />
+                                    </svg>
+                                </span>
+                            </div>
                         </div>
                     </address>
                 </div>

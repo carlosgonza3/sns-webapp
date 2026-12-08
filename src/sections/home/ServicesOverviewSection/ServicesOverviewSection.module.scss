@@ -24,7 +24,7 @@
 
 .eyebrow {
   margin: 0;
-  color: #050505;
+  color: rgba(6, 6, 68, 1);
   font-family: var(--font-gabarito);
   font-size: clamp(1rem, 1.2vw, 1.35rem);
   font-weight: 800;
@@ -44,8 +44,8 @@
 
 .cardsGrid {
   display: grid;
-  width: min(calc(100% - 5rem), 102rem);
-  margin: clamp(4.5rem, 8vh, 7rem) auto clamp(4rem, 7vh, 6rem);
+  width: min(calc(100% - 5rem), 90rem);
+  margin: clamp(3.5rem, 6vh, 5rem) auto clamp(3rem, 5vh, 4rem);
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(1rem, 1.25vw, 1.4rem);
 }
@@ -59,10 +59,10 @@
   position: relative;
   display: flex;
   width: 100%;
-  min-height: clamp(20rem, 30vw, 24rem);
+  min-height: clamp(18rem, 20vw, 20.5rem);
   overflow: hidden;
-  padding: clamp(2rem, 2.6vw, 2.8rem);
-  border-radius: clamp(2rem, 2.4vw, 2.6rem);
+  padding: clamp(1.75rem, 2vw, 2.25rem);
+  border-radius: clamp(1.75rem, 2vw, 2.25rem);
   background: #e7e7e7;
   color: #09084f;
   flex-direction: column;
@@ -105,33 +105,31 @@
 
 .cardIcon {
   display: grid;
-  width: clamp(4rem, 4.5vw, 5rem);;
+  width: clamp(3.5rem, 3.8vw, 4.25rem);
   aspect-ratio: 1;
   place-items: center;
   border-radius: 50%;
-  color: #17202a;
+  background: rgba(160, 143, 161, 1);
+  color: #fff;
 }
 
-.peach { background: #ffddc3; }
-.purple { background: #d8c9df; }
-
 .cardIcon svg {
-  width: 72%;
-  height: 72%;
+  width: 54%;
+  height: 54%;
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 2.4;
+  stroke-width: 1.8;
 }
 
 .serviceCard h3 {
   max-width: 12rem;
-  margin: clamp(3.25rem, 5vh, 4.5rem) 0 0;
+  margin: clamp(2.25rem, 3.5vh, 3rem) 0 0;
   font-family: var(--font-gabarito);
-  font-size: 1.4rem;
+  font-size: 1.2rem;
   font-weight: 800;
-  line-height: 1.85;
+  line-height: 1.7;
   text-transform: uppercase;
 }
 
@@ -172,19 +170,19 @@
 
 .statsPanel {
   display: grid;
-  width: calc(100% - 4rem);
-  min-height: clamp(15rem, 23vw, 18rem);
+  width: min(calc(100% - 5rem), 96rem);
+  min-height: clamp(10rem, 14vw, 12.5rem);
   align-items: center;
-  margin: auto 2rem clamp(2.5rem, 4vw, 4.5rem);
-  padding: clamp(2.5rem, 4vw, 4.25rem) clamp(3rem, 8vw, 9rem);
-  border-radius: clamp(4rem, 7vw, 8rem);
+  margin: 0 auto clamp(2.5rem, 4vw, 4.5rem);
+  padding: clamp(2rem, 2.8vw, 3rem) clamp(2.5rem, 6vw, 7rem);
+  border-radius: clamp(3.5rem, 6vw, 6.5rem);
   background: #e7e7e7;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .statItem {
   display: flex;
-  min-height: 9.5rem;
+  min-height: 6.5rem;
   align-items: center;
   color: #09084f;
   flex-direction: column;
@@ -195,23 +193,23 @@
 
   strong {
     font-family: var(--font-lora);
-    font-size: 6.2rem;
+    font-size: clamp(4rem, 5vw, 4.8rem);
     font-weight: 400;
     letter-spacing: -0.06em;
     line-height: 0.82;
   }
 
   span {
-    margin-top: 2rem;
+    margin-top: 1.3rem;
     font-family: var(--font-lora);
-    font-size: clamp(1rem, 1.3vw, 1.35rem);
+    font-size: clamp(0.85rem, 1vw, 1.05rem);
     text-transform: uppercase;
   }
 }
 
 @media (width <= 72rem) {
   .cardsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .serviceCard { min-height: 20rem; }
+  .serviceCard { min-height: 18.5rem; }
 }
 
 @media (width <= 44rem) {

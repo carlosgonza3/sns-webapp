@@ -84,19 +84,6 @@
   }
 }
 
-.floatingLogo {
-  position: fixed;
-  z-index: 1500;
-  display: block;
-  max-width: none;
-  margin: 0;
-  object-fit: contain;
-  opacity: 0;
-  pointer-events: none;
-  transform: translate3d(0, 0, 0);
-  will-change: top, left, width, height, opacity;
-}
-
 .gradientLayer {
   position: absolute;
   z-index: 0;
@@ -270,7 +257,7 @@
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 1rem;
-  color: #151027;
+  color: rgba(6, 6, 68, 1);
   font-family: Gabarito;
   font-size: 0.9rem;
   font-weight: 500;
@@ -290,7 +277,7 @@
   min-width: 0;
   flex-direction: column;
   margin: 0;
-  color: #120d21;
+  color: rgba(6, 6, 68, 1);
   font-family: 'Raleway', 'sans-serif';
   font-size: clamp(3.25rem, 5vw, 4.9rem);
   font-weight: 400;
@@ -566,10 +553,6 @@
 }
 
 @media (width <= 56rem) {
-  .floatingLogo {
-    display: none !important;
-  }
-
   .heroGrid {
     align-content: center;
     grid-template-columns: 1fr;

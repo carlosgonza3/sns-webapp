@@ -7,7 +7,7 @@ import {
     useLocation,
 } from 'react-router-dom';
 
-import logo from '@/assets/images/logo.png';
+import logo from '@/assets/images/logo.svg';
 import { Container } from '@/components/layout/Container/Container';
 import { useLanguage } from '@/i18n/LanguageContext';
 
@@ -65,9 +65,19 @@ export function Header() {
                 return;
             }
 
-            const homeHero = document.getElementById('home');
+            const homeHeroLogo =
+                document.querySelector<HTMLElement>(
+                    '[data-hero-logo]',
+                );
+            const headerHeight =
+                document.querySelector('header')?.offsetHeight ?? 0;
+
             setIsHomeHeroActive(
-                Boolean(homeHero && homeHero.getBoundingClientRect().bottom > 0),
+                Boolean(
+                    homeHeroLogo &&
+                    homeHeroLogo.getBoundingClientRect().bottom >
+                    headerHeight,
+                ),
             );
         };
 
@@ -131,29 +141,6 @@ export function Header() {
 
         return () => {
             document.removeEventListener('keydown', handleEscapeKey);
-        };
-    }, [isMenuOpen]);
-
-    useEffect(() => {
-        const floatingLogo =
-            document.querySelector<HTMLElement>(
-                '[data-floating-logo]',
-            );
-
-        if (!floatingLogo) {
-            return;
-        }
-
-        const previousVisibility =
-            floatingLogo.style.visibility;
-
-        floatingLogo.style.visibility = isMenuOpen
-            ? 'hidden'
-            : '';
-
-        return () => {
-            floatingLogo.style.visibility =
-                previousVisibility;
         };
     }, [isMenuOpen]);
 
